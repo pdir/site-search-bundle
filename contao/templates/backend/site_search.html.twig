@@ -7,6 +7,7 @@
             <p class="{{ reindexed.failed or reindexed.errors ? 'tl_error' : 'tl_confirm' }}">
                 {% if reindexed.failed %}
                     {{ 'site_search.reindexFailed'|trans([reindexed.source]) }}
+                    {% if reindexed.reason %}<br>{{ 'site_search.reindexReason'|trans([reindexed.reason]) }}{% endif %}
                 {% else %}
                     {{ 'site_search.reindexDone'|trans([reindexed.source, reindexed.indexed, reindexed.removed, reindexed.errors]) }}
                 {% endif %}

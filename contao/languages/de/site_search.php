@@ -13,6 +13,7 @@ $GLOBALS['TL_LANG']['site_search'] = [
     'indexInfo' => '%s Dokumente, %s MB, zuletzt geändert: %s',
     'reindexDone' => 'Quelle „%s“: %s Dokumente indiziert, %s entfernt, %s Fehler.',
     'reindexFailed' => 'Die Quelle „%s“ konnte nicht indiziert werden. Details im System-Log.',
+    'reindexReason' => 'Ursache: %s',
     'log' => 'Suchbegriffe',
     'logDisabled' => 'Das Such-Log ist deaktiviert (pdir_site_search.log.enabled).',
     'days' => '%s Tage',

@@ -40,3 +40,4 @@ Types of changes
 - [Added] German and English translations
 - [Changed] The German back end label is now "Site-Search" instead of "Site-Suche"
 - [Fixed] Back end module: headings, texts and tables share the same left edge, numbers are right-aligned and the reindex button looks like a button again
+- [Fixed] Index errors in the back end (reindex button, saving or deleting a record) are written to the system log as the message promises, with the trace in `var/logs`; a failed reindex also shows the reason

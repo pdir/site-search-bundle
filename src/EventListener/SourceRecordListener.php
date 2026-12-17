@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Pdir\SiteSearchBundle\EventListener;
 
 use Contao\CoreBundle\DependencyInjection\Attribute\AsHook;
+use Contao\CoreBundle\Monolog\ContaoContext;
 use Contao\DataContainer;
 use Pdir\SiteSearchBundle\Search\SourceIndexer;
 use Pdir\SiteSearchBundle\Source\SourceRegistry;
@@ -47,7 +48,8 @@ class SourceRecordListener
                 $this->sourceIndexer->updateRecord($provider, $id);
             } catch (\Throwable $e) {
                 // Saving the record must not fail because of the search index
-                $this->logger?->error(\sprintf('Site search: could not update %s.%d in the index: %s', $table, $id, $e->getMessage()), ['exception' => $e]);
+                // Also in the system log of the back end (ContaoContext), with the trace in var/logs
+                $this->logger?->error(\sprintf('Site search: could not update %s.%d in the index: %s', $table, $id, $e->getMessage()), ['exception' => $e, 'contao' => new ContaoContext(__METHOD__, ContaoContext::ERROR)]);
             }
         }
     }
@@ -58,7 +60,7 @@ class SourceRecordListener
             try {
                 $this->sourceIndexer->removeRecord($provider->getSource(), $id);
             } catch (\Throwable $e) {
-                $this->logger?->error(\sprintf('Site search: could not remove %s.%d from the index: %s', $table, $id, $e->getMessage()), ['exception' => $e]);
+                $this->logger?->error(\sprintf('Site search: could not remove %s.%d from the index: %s', $table, $id, $e->getMessage()), ['exception' => $e, 'contao' => new ContaoContext(__METHOD__, ContaoContext::ERROR)]);
             }
         }
     }

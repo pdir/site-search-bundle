@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Pdir\SiteSearchBundle\Controller\Backend;
 
 use Contao\CoreBundle\Controller\AbstractBackendController;
+use Contao\CoreBundle\Monolog\ContaoContext;
 use Contao\CoreBundle\Security\ContaoCorePermissions;
 use Pdir\SiteSearchBundle\Engine\SearchEngineInterface;
 use Pdir\SiteSearchBundle\Log\SearchLog;
@@ -14,6 +15,7 @@ use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\Session\FlashBagAwareSessionInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -27,6 +29,13 @@ class SiteSearchBackendController extends AbstractBackendController
     public const ROUTE = 'pdir_site_search_backend';
 
     private const PERIODS = [7, 30, 90];
+
+    /**
+     * Flash message with the reason of a failed reindex (not in the URL: it may contain paths).
+     */
+    private const FLASH_REASON = 'pdir_site_search_reindex_reason';
+
+    private const MAX_REASON_LENGTH = 300;
 
     public function __construct(
         private readonly SearchEngineInterface $engine,
@@ -74,6 +83,7 @@ class SiteSearchBackendController extends AbstractBackendController
                 'removed' => $request->query->getInt('removed'),
                 'errors' => $request->query->getInt('errors'),
                 'failed' => $request->query->getBoolean('failed'),
+                'reason' => $this->takeReason($request),
             ] : null,
             'log' => [
                 'enabled' => $this->searchLog->isEnabled(),
@@ -101,10 +111,40 @@ class SiteSearchBackendController extends AbstractBackendController
             $result = $this->sourceIndexer->reindex($this->registry->get($source));
             $params = ['indexed' => $result['indexed'], 'removed' => $result['removed'], 'errors' => \count($result['errors'])];
         } catch (\Throwable $e) {
-            $this->logger?->error(\sprintf('Site search: could not reindex the source "%s": %s', $source, $e->getMessage()), ['exception' => $e]);
+            // In the system log of the back end (ContaoContext), with the trace in var/logs
+            $this->logger?->error(\sprintf('Site search: could not reindex the source "%s": %s', $source, $e->getMessage()), ['exception' => $e, 'contao' => new ContaoContext(__METHOD__, ContaoContext::ERROR)]);
+            $this->addReason($request, $e->getMessage());
             $params = ['failed' => 1];
         }
 
         return new RedirectResponse($this->generateUrl(self::ROUTE, ['reindexed' => $source, ...$params]));
+    }
+
+    private function addReason(Request $request, string $message): void
+    {
+        $session = $request->hasSession() ? $request->getSession() : null;
+
+        if (!$session instanceof FlashBagAwareSessionInterface) {
+            return;
+        }
+
+        $message = trim((string) preg_replace('/\s+/', ' ', $message));
+
+        if (mb_strlen($message) > self::MAX_REASON_LENGTH) {
+            $message = mb_substr($message, 0, self::MAX_REASON_LENGTH - 1).'…';
+        }
+
+        $session->getFlashBag()->set(self::FLASH_REASON, '' === $message ? [] : [$message]);
+    }
+
+    private function takeReason(Request $request): string|null
+    {
+        $session = $request->hasSession() ? $request->getSession() : null;
+
+        if (!$session instanceof FlashBagAwareSessionInterface) {
+            return null;
+        }
+
+        return $session->getFlashBag()->get(self::FLASH_REASON)[0] ?? null;
     }
 }
