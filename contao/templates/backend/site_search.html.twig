@@ -24,16 +24,16 @@
                 <thead>
                     <tr>
                         <th class="tl_folder_tlist">{{ 'site_search.source'|trans }}</th>
-                        <th class="tl_folder_tlist">{{ 'site_search.documents'|trans }}</th>
-                        <th class="tl_folder_tlist"></th>
+                        <th class="tl_folder_tlist site-search-backend__number">{{ 'site_search.documents'|trans }}</th>
+                        <th class="tl_folder_tlist site-search-backend__action"></th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for source, count in index.counts %}
                         <tr>
                             <td class="tl_file_list">{{ source }}</td>
-                            <td class="tl_file_list">{{ count|number_format(0, ',', '.') }}</td>
-                            <td class="tl_file_list tl_right_nowrap">
+                            <td class="tl_file_list site-search-backend__number">{{ count|number_format(0, ',', '.') }}</td>
+                            <td class="tl_file_list site-search-backend__action">
                                 {% if source in providers %}
                                     <form method="post">
                                         <input type="hidden" name="REQUEST_TOKEN" value="{{ contao.request_token }}">
@@ -97,18 +97,18 @@
                                 <thead>
                                     <tr>
                                         <th class="tl_folder_tlist">{{ 'site_search.term'|trans }}</th>
-                                        <th class="tl_folder_tlist">{{ 'site_search.searches'|trans }}</th>
-                                        <th class="tl_folder_tlist">{{ 'site_search.hits'|trans }}</th>
-                                        <th class="tl_folder_tlist">{{ 'site_search.clicks'|trans }}</th>
+                                        <th class="tl_folder_tlist site-search-backend__number">{{ 'site_search.searches'|trans }}</th>
+                                        <th class="tl_folder_tlist site-search-backend__number">{{ 'site_search.hits'|trans }}</th>
+                                        <th class="tl_folder_tlist site-search-backend__number">{{ 'site_search.clicks'|trans }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     {% for row in stats.top %}
                                         <tr>
                                             <td class="tl_file_list">{{ row.term }}</td>
-                                            <td class="tl_file_list">{{ row.searches }}</td>
-                                            <td class="tl_file_list">{{ row.hits }}</td>
-                                            <td class="tl_file_list">{{ row.clicks }}</td>
+                                            <td class="tl_file_list site-search-backend__number">{{ row.searches }}</td>
+                                            <td class="tl_file_list site-search-backend__number">{{ row.hits }}</td>
+                                            <td class="tl_file_list site-search-backend__number">{{ row.clicks }}</td>
                                         </tr>
                                     {% endfor %}
                                 </tbody>
@@ -126,14 +126,14 @@
                                 <thead>
                                     <tr>
                                         <th class="tl_folder_tlist">{{ 'site_search.term'|trans }}</th>
-                                        <th class="tl_folder_tlist">{{ 'site_search.searches'|trans }}</th>
+                                        <th class="tl_folder_tlist site-search-backend__number">{{ 'site_search.searches'|trans }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     {% for row in stats.noHits %}
                                         <tr>
                                             <td class="tl_file_list">{{ row.term }}</td>
-                                            <td class="tl_file_list">{{ row.searches }}</td>
+                                            <td class="tl_file_list site-search-backend__number">{{ row.searches }}</td>
                                         </tr>
                                     {% endfor %}
                                 </tbody>
@@ -148,9 +148,21 @@
     </div>
 
     <style>
-        .site-search-backend .tl_box { padding: 15px; }
-        .site-search-backend table { width: 100%; }
-        .site-search-backend__columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1.5rem; }
+        /* One left edge for everything: headings, text and table cells (the cells have an inner padding of 6px) */
+        .site-search-backend .tl_box { padding: 18px; }
+        .site-search-backend h2.sub_headline { margin: 0 0 12px; padding: 0; }
+        .site-search-backend .tl_box h3 { height: auto; margin: 0 0 8px; padding: 0; }
+        .site-search-backend .tl_box p { margin-bottom: 12px; }
+        .site-search-backend table.tl_listing { width: calc(100% + 12px); margin: 0 -6px; }
+        .site-search-backend table.tl_listing + .tl_help { margin: 12px 0 0; line-height: 1.6; }
+        .site-search-backend .tl_file_list { vertical-align: middle; }
+        .site-search-backend .site-search-backend__number { width: 6rem; text-align: right; font-variant-numeric: tabular-nums; }
+        .site-search-backend .site-search-backend__action { width: 18rem; text-align: right; white-space: nowrap; }
+        .site-search-backend__columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 24px 36px; margin-top: 24px; }
         .site-search-backend form { display: inline; }
+        @media (max-width: 600px) {
+            .site-search-backend .site-search-backend__number { width: auto; }
+            .site-search-backend .site-search-backend__action { width: auto; white-space: normal; }
+        }
     </style>
 {% endblock %}

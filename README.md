@@ -41,14 +41,14 @@ Beim Update von einer älteren Version bereinigt `contao:migrate` die Moduleinst
 
 | Typ | Name | Zweck |
 |---|---|---|
-| Frontend-Modul | **Site-Suche** | Suchfeld mit Vorschlägen. Beim Absenden geht es auf die Seite, die unter „Weiterleitungsseite“ (`jumpTo`) gewählt ist. |
-| Frontend-Modul | **Site-Suche: Ergebnisse** | Suchfeld und Ergebnisliste mit Seitennavigation. Die Anzahl der Treffer pro Seite kommt aus „Elemente pro Seite“ (Standard: 10). |
-| Inhaltselement | **Site-Suche** | Suchfeld mit Standardeinstellungen. Schickt das Formular an die aktuelle Seite. |
+| Frontend-Modul | **Site-Search** | Suchfeld mit Vorschlägen. Beim Absenden geht es auf die Seite, die unter „Weiterleitungsseite“ (`jumpTo`) gewählt ist. |
+| Frontend-Modul | **Site-Search: Ergebnisse** | Suchfeld und Ergebnisliste mit Seitennavigation. Die Anzahl der Treffer pro Seite kommt aus „Elemente pro Seite“ (Standard: 10). |
+| Inhaltselement | **Site-Search** | Suchfeld mit Standardeinstellungen. Schickt das Formular an die aktuelle Seite. |
 
 Typische Einrichtung:
 
-1. Eine Seite „Suche“ anlegen und dort das Modul **Site-Suche: Ergebnisse** einbinden.
-2. Das Modul **Site-Suche** z. B. im Header einbinden und als Weiterleitungsseite die Seite „Suche“ wählen.
+1. Eine Seite „Suche“ anlegen und dort das Modul **Site-Search: Ergebnisse** einbinden.
+2. Das Modul **Site-Search** z. B. im Header einbinden und als Weiterleitungsseite die Seite „Suche“ wählen.
    Unter den Vorschlägen erscheint dann ein Link „Alle Treffer anzeigen“.
 
 Optionen der Module:
@@ -64,9 +64,9 @@ Optionen der Module:
 Die Ergebnisseite setzt `noindex,follow`, damit Suchergebnisse nicht in Suchmaschinen landen. Ohne Treffer schlägt sie
 einen ähnlichen, häufig gesuchten Begriff vor („Meinten Sie …?“).
 
-Unter **System → Site-Suche** zeigt das Backend den Index (Dokumente je Quelle, Größe, letzte Änderung) mit
+Unter **System → Site-Search** zeigt das Backend den Index (Dokumente je Quelle, Größe, letzte Änderung) mit
 Reindex-Buttons für die Quellen sowie die häufigsten Suchen und die Suchen ohne Treffer. Freigabe für Redakteure über
-die Benutzergruppe (Backend-Module → Site-Suche).
+die Benutzergruppe (Backend-Module → Site-Search).
 
 ## Konfiguration
 

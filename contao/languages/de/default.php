@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-$GLOBALS['TL_LANG']['CTE']['site_search'] = ['Site-Suche', 'Suchfeld mit Vorschlägen. Für eine eigene Ergebnisseite das Frontend-Modul verwenden.'];
+$GLOBALS['TL_LANG']['CTE']['site_search'] = ['Site-Search', 'Suchfeld mit Vorschlägen. Für eine eigene Ergebnisseite das Frontend-Modul verwenden.'];
 
 $GLOBALS['TL_LANG']['MSC']['siteSearch'] = [
     'label' => 'Website durchsuchen',
