@@ -47,8 +47,8 @@ class SourceRecordListener
             try {
                 $this->sourceIndexer->updateRecord($provider, $id);
             } catch (\Throwable $e) {
-                // Saving the record must not fail because of the search index
-                // Also in the system log of the back end (ContaoContext), with the trace in var/logs
+                // Saving the record must not fail because of the search index. The error goes to
+                // the system log of the back end (ContaoContext), the trace to var/logs.
                 $this->logger?->error(\sprintf('Site search: could not update %s.%d in the index: %s', $table, $id, $e->getMessage()), ['exception' => $e, 'contao' => new ContaoContext(__METHOD__, ContaoContext::ERROR)]);
             }
         }

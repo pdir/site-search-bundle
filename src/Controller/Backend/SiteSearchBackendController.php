@@ -31,7 +31,8 @@ class SiteSearchBackendController extends AbstractBackendController
     private const PERIODS = [7, 30, 90];
 
     /**
-     * Flash message with the reason of a failed reindex (not in the URL: it may contain paths).
+     * Flash message with the reason of a failed reindex (not in the URL: it may
+     * contain paths).
      */
     private const FLASH_REASON = 'pdir_site_search_reindex_reason';
 
@@ -113,7 +114,9 @@ class SiteSearchBackendController extends AbstractBackendController
         } catch (\Throwable $e) {
             // In the system log of the back end (ContaoContext), with the trace in var/logs
             $this->logger?->error(\sprintf('Site search: could not reindex the source "%s": %s', $source, $e->getMessage()), ['exception' => $e, 'contao' => new ContaoContext(__METHOD__, ContaoContext::ERROR)]);
+
             $this->addReason($request, $e->getMessage());
+
             $params = ['failed' => 1];
         }
 
