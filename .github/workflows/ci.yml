@@ -12,7 +12,7 @@ jobs:
             -   name: Setup PHP
                 uses: shivammathur/setup-php@v2
                 with:
-                    php-version: 8.1 # Run with the lowest supported to avoid incompatible fixes
+                    php-version: 8.2 # Lowest PHP with a secure lcobucci/jwt; tools/ecs is pinned to platform PHP 8.1
                     extensions: dom, fileinfo, filter, gd, hash, intl, json, mbstring, mysqli, pcre, pdo_mysql, zlib
                     coverage: none
                 env:
@@ -60,7 +60,7 @@ jobs:
             fail-fast: false
             matrix:
                 include:
-                    - { php: 8.1, contao: 5.3.* }
+                    - { php: 8.2, contao: 5.3.* }
                     - { php: 8.3, contao: 5.7.* }
                     - { php: 8.4, contao: 6.0.* }
                     - { php: 8.5, contao: 6.0.* }
